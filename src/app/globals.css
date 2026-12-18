@@ -52,15 +52,15 @@ h1, h2, h3, .display {
 
 img { display: block; max-width: 100%; }
 
-/* ---------- textura de giz (granulado) ---------- */
+/* ---------- textura oficial (granulado) ---------- */
 .giz { position: relative; isolation: isolate; }
 .giz::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: url(/brand/giz.png) center / cover;
+  background: url(/brand/textura-escura.webp) center / cover;
+  opacity: .35;
   pointer-events: none;
 }
-.sec--azul.giz::before, .sec--abismo.giz::before { filter: invert(1); opacity: .08; }
-.sec--espuma.giz::before, .sec--nevoa.giz::before { opacity: .03; }
+.sec--azul.giz::before, .sec--abismo.giz::before { background-image: url(/brand/textura-claro.webp); opacity: 1; }
 
 /* =============================================
    TOPBAR
@@ -311,6 +311,10 @@ section { padding: 112px 0; }
 .ponta--azul { background: var(--azul); color: var(--espuma); }
 .ponta--azul .ponta-role { color: var(--espuma); }
 .ponta--azul .ponta-desc { color: var(--on-dark-2); }
+.ponta--poseidon { background: var(--poseidon); color: var(--espuma); }
+.ponta--poseidon .ponta-role { color: var(--espuma); }
+.ponta--poseidon .ponta-desc { color: rgba(247, 246, 242, .88); }
+.ponta--poseidon .ponta-tag, .ponta--azul .ponta-tag { color: var(--espuma); opacity: .8; }
 .ponta--abismo { background: var(--abismo); color: var(--espuma); }
 .ponta--abismo .ponta-role { color: var(--espuma); }
 .ponta--abismo .ponta-desc { color: var(--on-dark-2); }
@@ -430,13 +434,15 @@ section { padding: 112px 0; }
 @media (max-width: 900px) { .cases-grid { grid-template-columns: 1fr; gap: 56px; } }
 
 .case-card { display: flex; flex-direction: column; }
-.case-sector { font-size: 13px; text-transform: uppercase; letter-spacing: .22em; color: var(--coral); margin-bottom: 22px; }
+.case-sector { font-size: 13px; text-transform: uppercase; letter-spacing: .22em; color: rgba(247, 246, 242, .9); margin-bottom: 22px; }
 
 .case-metric { position: relative; padding: 34px 28px; margin-bottom: 26px; text-align: center; }
 .case-metric .chalk-svg rect { stroke: var(--espuma); }
 .case-metric-value { font-family: var(--font-display), var(--font-fallback); font-size: 76px; line-height: 1; color: var(--espuma); }
-.case-metric-label { font-size: 18px; color: var(--on-dark-2); margin-bottom: 18px; }
-.case-desc { font-size: 16px; color: var(--on-dark-2); }
+.case-metric-label { font-size: 18px; color: var(--espuma); margin-bottom: 18px; }
+.case-desc { font-size: 16px; color: rgba(247, 246, 242, .92); }
+.sec--cases .section-label { color: var(--espuma); opacity: .85; }
+.sec--cases .section-sub { color: rgba(247, 246, 242, .92); }
 
 @media (max-width: 640px) { .case-metric-value { font-size: 60px; } .pricing-value { font-size: 60px; } }
 

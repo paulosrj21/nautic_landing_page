@@ -337,7 +337,7 @@ const PONTAS = [
     name: "contabilidade",
     role: "a base firme, o casco do barco",
     desc: "Contas em ordem, impostos sob controle e números confiáveis para sustentar cada decisão.",
-    tone: "nevoa",
+    tone: "poseidon",
   },
 ]
 
@@ -699,7 +699,7 @@ export default function Home() {
         </section>
 
         {/* ─── CASES ─── */}
-        <section id="cases" className="sec--abismo giz on-dark">
+        <section id="cases" className="sec--azul sec--cases on-dark">
           <div className="container">
             <motion.div {...inView} variants={fadeUp}>
               <div className="section-label">07. cases</div>
