@@ -28,8 +28,8 @@ const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${WA_MSG}`
 const NAV = [
   { label: "três pontas", href: "#pontas" },
   { label: "metodologia", href: "#metodologia" },
-  { label: "cases", href: "#cases" },
   { label: "preços", href: "#precos" },
+  { label: "cases", href: "#cases" },
   { label: "contato", href: "#contato" },
 ]
 
@@ -699,7 +699,7 @@ export default function Home() {
         </section>
 
         {/* ─── CASES ─── */}
-        <section id="cases" className="sec--azul sec--cases on-dark">
+        <section id="cases" className="sec--azul sec--cases giz on-dark">
           <div className="container">
             <motion.div {...inView} variants={fadeUp}>
               <div className="section-label">07. cases</div>
