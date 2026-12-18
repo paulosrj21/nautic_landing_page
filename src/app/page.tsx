@@ -26,23 +26,14 @@ const WA_MSG = encodeURIComponent(
 const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${WA_MSG}`
 
 const NAV = [
-  { label: "Metodologia", href: "#metodologia" },
-  { label: "Serviços", href: "#entregaveis" },
-  { label: "Cases", href: "#cases" },
-  { label: "Preços", href: "#precos" },
-  { label: "Por que nós", href: "#diferenciais" },
+  { label: "três pontas", href: "#pontas" },
+  { label: "metodologia", href: "#metodologia" },
+  { label: "cases", href: "#cases" },
+  { label: "preços", href: "#precos" },
+  { label: "contato", href: "#contato" },
 ]
 
-const TICKER = [
-  "Gestão de Processos",
-  "BPM · BPMN",
-  "Automação com IA",
-  "Power BI",
-  "Performance Operacional",
-  "n8n · Make · Python",
-  "Mapeamento AS-IS · TO-BE",
-  "Escritório de Processos",
-]
+const TICKER = ["contabilidade", "BI", "automações", "processos", "performance"]
 
 const PAIN_POINTS = [
   {
@@ -314,12 +305,59 @@ function ServiceRail() {
     <div className="rail" aria-label="Áreas de atuação">
       <div className="container">
         <div className="rail-list">
-          {TICKER.map((t) => (
-            <span key={t} className="rail-item">{t}</span>
+          {TICKER.map((t, i) => (
+            <span key={t} className="rail-item">
+              {i > 0 && <span className="rail-dot">·</span>}
+              {t}
+            </span>
           ))}
         </div>
       </div>
     </div>
+  )
+}
+
+const PONTAS = [
+  {
+    tag: "01",
+    name: "BI",
+    role: "a visão do horizonte, o farol",
+    desc: "Painéis e indicadores que mostram onde o negócio está e para onde ele vai. Decisão com dado, não com feeling.",
+    tone: "azul",
+  },
+  {
+    tag: "02",
+    name: "automação",
+    role: "a corrente a favor, o motor",
+    desc: "Processos que andam sozinhos: integrações, relatórios automáticos e agentes de IA que devolvem horas ao seu time.",
+    tone: "abismo",
+  },
+  {
+    tag: "03",
+    name: "contabilidade",
+    role: "a base firme, o casco do barco",
+    desc: "Contas em ordem, impostos sob controle e números confiáveis para sustentar cada decisão.",
+    tone: "nevoa",
+  },
+]
+
+/* Retângulo de giz: o traço torto de quem desenhou à mão */
+function ChalkRect() {
+  return (
+    <svg className="chalk-svg" aria-hidden="true">
+      <rect x="1.5%" y="3%" width="97%" height="94%" rx="3" filter="url(#chalk)" />
+    </svg>
+  )
+}
+
+function ChalkFilter() {
+  return (
+    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+      <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
   )
 }
 
@@ -334,19 +372,16 @@ export default function Home() {
 
   return (
     <>
+      <ChalkFilter />
+
       {/* ─── TOPBAR ─── */}
       <header className="topbar">
-        <div className="brand-icon">
-          <Stack size={18} color="#fff" weight="regular" />
-        </div>
-        <div>
-          <div className="brand-name">Nautic</div>
-          <div className="brand-sub">Processos & Performance</div>
-        </div>
+        <a href="#inicio" aria-label="nautic — início">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/assinatura-abismo.svg" alt="nautic" className="brand-sig" />
+        </a>
 
-        <div className="topbar-sep hidden-mobile" />
-
-        <nav className="hidden-mobile" style={{ display: "flex", alignItems: "center" }}>
+        <nav className="nav hidden-mobile">
           {NAV.map((n) => (
             <a key={n.href} href={n.href} className="nav-item">{n.label}</a>
           ))}
@@ -355,7 +390,7 @@ export default function Home() {
         <div className="topbar-ml" />
 
         <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="btn btn--primary hidden-mobile">
-          <IconWA /> Falar no WhatsApp
+          <IconWA /> falar no WhatsApp
         </a>
 
         <button
@@ -363,7 +398,7 @@ export default function Home() {
           onClick={() => setMenuOpen(true)}
           aria-label="Abrir menu"
         >
-          <List size={24} weight="light" />
+          <List size={26} weight="bold" />
         </button>
       </header>
 
@@ -371,12 +406,10 @@ export default function Home() {
       {menuOpen && (
         <div className="mobile-menu">
           <div className="mobile-menu-header">
-            <div>
-              <div className="brand-name">Nautic</div>
-              <div className="brand-sub">Processos & Performance</div>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/assinatura-espuma-coral.svg" alt="nautic" className="brand-sig" />
             <button className="btn btn--ghost" onClick={() => setMenuOpen(false)} aria-label="Fechar menu">
-              <X size={24} weight="light" />
+              <X size={26} weight="bold" />
             </button>
           </div>
           {NAV.map((n) => (
@@ -394,23 +427,25 @@ export default function Home() {
 
       <main>
         {/* ─── HERO ─── */}
-        <section className="hero" id="inicio">
+        <section className="hero sec--azul giz on-dark" id="inicio">
           <div className="container">
             <div className="hero-grid">
-
               <motion.div initial="hidden" animate="visible" variants={stagger}>
+                <motion.div className="hero-eyebrow" variants={fadeUp}>
+                  contabilidade · BI · automações
+                </motion.div>
                 <motion.h1 className="hero-title" variants={fadeUp}>
-                  Transformamos processos em vantagem competitiva.
+                  seu caixa não precisa ser um mar revolto.
                 </motion.h1>
                 <motion.p className="hero-subtitle" variants={fadeUp}>
-                  Especialistas em gestão de processos, análise de performance e automação. Seu time foca no estratégico — a operação evolui.
+                  Contas em ordem, dados que mostram o caminho e processos que andam sozinhos. Aqui, número vira direção.
                 </motion.p>
                 <motion.div className="hero-actions" variants={fadeUp}>
                   <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="btn btn--primary btn--lg">
-                    <IconWA /> Quero uma proposta
+                    <IconWA /> quero uma proposta
                   </a>
-                  <a href="#metodologia" className="btn btn--outline btn--lg">
-                    Ver metodologia <CaretRight size={14} weight="regular" />
+                  <a href="#pontas" className="btn btn--outline btn--lg">
+                    conhecer as três pontas <CaretRight size={16} weight="bold" />
                   </a>
                 </motion.div>
               </motion.div>
@@ -420,39 +455,21 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               >
-                <div className="hero-card">
-                  <div className="hc-head">
-                    <span className="hc-label">Processo ativo</span>
-                    <span className="badge">Em andamento</span>
-                  </div>
-
-                  <div className="hc-title">Onboarding de Clientes</div>
-                  <div className="hc-sub">Fase 03/06 — Análise de GAP</div>
-
-                  <div className="hc-progress-row">
-                    <span>Progresso</span>
-                    <b>58%</b>
-                  </div>
-                  <div className="progress-track">
-                    <div className="progress-fill" style={{ width: "58%" }} />
-                  </div>
-
-                  <div className="hc-metrics">
+                <div className="chalk-wrap">
+                  <div className="chalk-box">
+                    <ChalkRect />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/brand/icone-coral.svg" alt="" className="chalk-escape" />
                     {[
-                      { label: "Tempo de ciclo", value: "10d → 3d", note: "-70% estimado" },
-                      { label: "Retrabalho", value: "-42%", note: "vs. AS-IS" },
-                    ].map((s) => (
-                      <div key={s.label} className="hc-metric">
-                        <div className="hc-metric-label">{s.label}</div>
-                        <div className="hc-metric-value">{s.value}</div>
-                        <div className="hc-metric-note">{s.note}</div>
+                      { n: "BI", r: "o farol" },
+                      { n: "automação", r: "o motor" },
+                      { n: "contabilidade", r: "o casco" },
+                    ].map((p) => (
+                      <div key={p.n} className="pillar">
+                        <span className="pillar-name">{p.n}</span>
+                        <span className="pillar-role">{p.r}</span>
                       </div>
                     ))}
-                  </div>
-
-                  <div className="hc-foot">
-                    <span>KPIs ativos</span>
-                    <b>12</b>
                   </div>
                 </div>
               </motion.div>
@@ -462,18 +479,42 @@ export default function Home() {
 
         <ServiceRail />
 
+        {/* ─── TRÊS PONTAS ─── */}
+        <section id="pontas" className="sec--espuma giz">
+          <div className="container">
+            <motion.div {...inView} variants={fadeUp}>
+              <div className="section-label">01. essência</div>
+              <h2 className="section-title">três pontas, um rumo.</h2>
+              <p className="section-sub">
+                Como o tridente de Poseidon, nossas três frentes trabalham juntas por um só objetivo: dar ao empresário o comando do próprio negócio.
+              </p>
+            </motion.div>
+
+            <motion.div className="pontas-grid" {...inView} variants={stagger}>
+              {PONTAS.map((p) => (
+                <motion.div key={p.name} className={`ponta ponta--${p.tone}`} variants={fadeUp}>
+                  <div className="ponta-tag">{p.tag}</div>
+                  <h3 className="ponta-name">{p.name}</h3>
+                  <div className="ponta-role">{p.role}</div>
+                  <p className="ponta-desc">{p.desc}</p>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+
         {/* ─── PAIN POINTS ─── */}
-        <section id="dores">
+        <section id="dores" className="sec--nevoa giz">
           <div className="container">
             <div className="split">
               <motion.div className="split-left" {...inView} variants={fadeUp}>
-                <div className="section-label">Desafios</div>
-                <h2 className="section-title">Esses cenários são familiares?</h2>
+                <div className="section-label">02. desafios</div>
+                <h2 className="section-title">poseidon não foge da tempestade.</h2>
                 <p className="section-sub">
-                  Trabalhamos com empresas que sentem esses problemas diariamente. A boa notícia: todos têm solução estruturada.
+                  Todo empresário enfrenta mar revolto. A boa notícia: cada um desses cenários tem solução estruturada.
                 </p>
                 <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="link-chevron">
-                  Vamos resolver <CaretRight size={14} weight="regular" />
+                  bora resolver <CaretRight size={16} weight="bold" />
                 </a>
               </motion.div>
 
@@ -493,11 +534,11 @@ export default function Home() {
         </section>
 
         {/* ─── METHODOLOGY ─── */}
-        <section id="metodologia">
+        <section id="metodologia" className="sec--espuma giz">
           <div className="container">
             <motion.div {...inView} variants={fadeUp}>
-              <div className="section-label">Metodologia</div>
-              <h2 className="section-title">Como trabalhamos</h2>
+              <div className="section-label">03. metodologia</div>
+              <h2 className="section-title">como a gente navega.</h2>
               <p className="section-sub">
                 Uma sequência estruturada que garante profundidade no diagnóstico, clareza no redesenho e aderência na implementação — com o time do cliente como protagonista.
               </p>
@@ -516,11 +557,11 @@ export default function Home() {
         </section>
 
         {/* ─── DELIVERABLES ─── */}
-        <section id="entregaveis">
+        <section id="entregaveis" className="sec--nevoa giz">
           <div className="container">
             <motion.div {...inView} variants={fadeUp}>
-              <div className="section-label">Entregáveis</div>
-              <h2 className="section-title">O que você recebe</h2>
+              <div className="section-label">04. entregáveis</div>
+              <h2 className="section-title">o que você recebe.</h2>
               <p className="section-sub">
                 Todos os documentos são entregues em formato digital via Google Drive compartilhado. O acesso permanece com o cliente ao final do contrato.
               </p>
@@ -531,9 +572,9 @@ export default function Home() {
                 <table className="deliverables-table">
                   <thead>
                     <tr>
-                      <th>Entregável</th>
-                      <th>Descrição</th>
-                      <th>Frequência</th>
+                      <th>entregável</th>
+                      <th>descrição</th>
+                      <th>frequência</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -552,11 +593,11 @@ export default function Home() {
         </section>
 
         {/* ─── PRICING ─── */}
-        <section id="precos">
+        <section id="precos" className="sec--espuma giz">
           <div className="container">
             <motion.div {...inView} variants={fadeUp}>
-              <div className="section-label">Preços</div>
-              <h2 className="section-title">Pacotes de consultoria</h2>
+              <div className="section-label">05. preços</div>
+              <h2 className="section-title">pacotes de consultoria.</h2>
               <p className="section-sub">
                 Faturamento mensal via PIX ou boleto. Desconto de 5% para pagamento trimestral antecipado. Reajuste anual pelo IPCA.
               </p>
@@ -567,7 +608,7 @@ export default function Home() {
                 <motion.div key={i} className={`pricing-card${p.highlight ? " pricing-card--highlight" : ""}`} variants={fadeUp}>
                   <div className="pricing-head">
                     <div className="pricing-name">{p.name}</div>
-                    {p.highlight && <div className="pricing-badge">Mais popular</div>}
+                    {p.highlight && <div className="pricing-badge">mais popular</div>}
                   </div>
                   <div className="pricing-price">
                     <span className="pricing-currency">R$</span>
@@ -578,7 +619,7 @@ export default function Home() {
                   <ul className="pricing-features">
                     {p.features.map((f, j) => (
                       <li key={j} className="pricing-feature">
-                        <Check size={16} weight="regular" />
+                        <Check size={18} weight="bold" />
                         {f}
                       </li>
                     ))}
@@ -589,7 +630,7 @@ export default function Home() {
                     rel="noopener noreferrer"
                     className={`btn ${p.highlight ? "btn--primary" : "btn--outline"}`}
                   >
-                    Contratar {p.name}
+                    contratar {p.name.toLowerCase()}
                   </a>
                   <div className="pricing-contract">{p.contract}</div>
                 </motion.div>
@@ -599,20 +640,20 @@ export default function Home() {
             <motion.div className="ai-card" {...inView} variants={fadeUp}>
               <div className="ai-card-inner">
                 <div className="ai-card-left">
-                  <span className="ai-name">Automação com IA</span>
+                  <span className="ai-name">automação com IA</span>
                   <div className="ai-price">
-                    A orçar
+                    a orçar
                     <span className="ai-price-sub">por projeto</span>
                   </div>
                   <p className="ai-tagline">
                     Nenhum pacote fechado — cada projeto é mapeado do zero. Identificamos onde a IA pode eliminar trabalho manual e entregamos a solução certa para sua operação.
                   </p>
-                  <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="btn btn--inverse">
-                    <IconWA /> Solicitar orçamento
+                  <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="btn btn--primary">
+                    <IconWA /> solicitar orçamento
                   </a>
                 </div>
                 <div className="ai-card-right">
-                  <div className="ai-features-label">O que pode ser automatizado</div>
+                  <div className="ai-features-label">o que pode ser automatizado</div>
                   <div className="ai-features-grid">
                     {AI_FEATURES.map((f, i) => (
                       <div key={i} className="ai-feature-item">
@@ -631,12 +672,12 @@ export default function Home() {
         </section>
 
         {/* ─── DIFFERENTIALS ─── */}
-        <section id="diferenciais">
+        <section id="diferenciais" className="sec--nevoa giz">
           <div className="container">
             <div className="split">
               <motion.div className="split-left" {...inView} variants={fadeUp}>
-                <div className="section-label">Diferenciais</div>
-                <h2 className="section-title">Nossa diferença</h2>
+                <div className="section-label">06. diferenciais</div>
+                <h2 className="section-title">pense fora da caixa.</h2>
                 <p className="section-sub">
                   Não apenas mapeamos processos. Entregamos mudança real, acompanhamos os resultados e permanecemos ao lado da sua equipe.
                 </p>
@@ -650,9 +691,6 @@ export default function Home() {
                       <div className="row-title">{d.title}</div>
                       <div className="row-desc">{d.desc}</div>
                     </div>
-                    <div className="row-caret">
-                      <CaretRight size={16} weight="regular" />
-                    </div>
                   </motion.div>
                 ))}
               </motion.div>
@@ -661,11 +699,11 @@ export default function Home() {
         </section>
 
         {/* ─── CASES ─── */}
-        <section id="cases">
+        <section id="cases" className="sec--abismo giz on-dark">
           <div className="container">
             <motion.div {...inView} variants={fadeUp}>
-              <div className="section-label">Cases</div>
-              <h2 className="section-title">Impacto real, números que falam.</h2>
+              <div className="section-label">07. cases</div>
+              <h2 className="section-title">número vira direção.</h2>
               <p className="section-sub">
                 Projetos entregues em escritórios contábeis e empresas que precisavam sair do Excel e ganhar controle de verdade.
               </p>
@@ -675,7 +713,10 @@ export default function Home() {
               {CASES.map((c, i) => (
                 <motion.div key={i} className="case-card" variants={fadeUp}>
                   <div className="case-sector">{c.sector}</div>
-                  <div className="case-metric-value">{c.result}</div>
+                  <div className="case-metric">
+                    <ChalkRect />
+                    <div className="case-metric-value">{c.result}</div>
+                  </div>
                   <div className="case-metric-label">{c.resultLabel}</div>
                   <p className="case-desc">{c.desc}</p>
                 </motion.div>
@@ -685,12 +726,12 @@ export default function Home() {
         </section>
 
         {/* ─── NEXT STEPS ─── */}
-        <section id="proximos-passos">
+        <section id="proximos-passos" className="sec--espuma giz">
           <div className="container">
             <div className="split">
               <motion.div className="split-left" {...inView} variants={fadeUp}>
-                <div className="section-label">Próximos passos</div>
-                <h2 className="section-title">Como começar</h2>
+                <div className="section-label">08. próximos passos</div>
+                <h2 className="section-title">como começar.</h2>
                 <p className="section-sub">
                   A proposta é válida por 15 dias corridos. Para avançar, basta nos confirmar por WhatsApp. Cuidamos de toda a burocracia.
                 </p>
@@ -712,14 +753,16 @@ export default function Home() {
         </section>
 
         {/* ─── CTA ─── */}
-        <section id="contato">
+        <section id="contato" className="cta sec--azul giz on-dark">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/tridente-grande.svg" alt="" className="cta-trident" />
           <div className="container">
             <motion.div {...inView} variants={stagger}>
               <motion.h2 className="cta-title" variants={fadeUp}>
-                Vamos conversar?
+                pronto pra zarpar?
               </motion.h2>
               <motion.p className="cta-sub" variants={fadeUp}>
-                Agende uma conversa sem compromisso. Em 30 minutos identificamos se faz sentido e como podemos ajudar sua operação a evoluir.
+                Contas em ordem, dados que mostram o caminho e processos que andam sozinhos. O mar é grande, e a gente sabe navegar.
               </motion.p>
               <motion.div className="cta-actions" variants={fadeUp}>
                 <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="btn btn--primary btn--lg">
@@ -735,14 +778,14 @@ export default function Home() {
       </main>
 
       {/* ─── FOOTER ─── */}
-      <footer className="footer">
+      <footer className="footer sec--abismo giz">
         <div className="container">
           <div className="footer-grid">
             <div>
-              <div className="footer-brand-name">Nautic</div>
-              <div className="footer-brand-sub">Processos & Performance</div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/assinatura-espuma-coral.svg" alt="nautic" className="footer-sig" />
               <p className="footer-tagline">
-                Consultoria especializada em gestão de processos, análise de performance e automação operacional. Fortaleza, CE.
+                Consultoria de contabilidade, BI e automações para pequenos e médios negócios. Fortaleza, CE.
               </p>
             </div>
             <nav className="footer-nav">
@@ -752,7 +795,7 @@ export default function Home() {
             </nav>
           </div>
           <div className="footer-bottom">
-            <span className="footer-copy">© 2025 Nautic · Fortaleza, CE</span>
+            <span className="footer-copy">© 2026 nautic · três pontas, um rumo</span>
             <span className="footer-copy">pvsales33@gmail.com</span>
           </div>
         </div>
